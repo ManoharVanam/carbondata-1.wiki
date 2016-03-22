@@ -15,11 +15,13 @@ Currently carbondata uses github issues portal https://github.com/HuaweiBigData/
 * **Indentation**: use 2-space indentation. For function declarations, use 4-space indentation for its parameters when they don't fit in a single line. 
 * All statements after “if, for, while, do, …” must always be including in a block with curly braces, and the first curly brace at the same line as “if,for,while,do”. (even if the block only contains one statement),for example:
 
-`    If (true) {`
+```
+        If (true) {
 
-      `println("Hello World!")`
+          println("Hello World!")
 
-    `}`
+        }
+```
 
 * Always import packages using absolute paths (e.g. carbondata.util.load) instead of relative ones (e.g. util.load) .No * wildcard imports, do not use wildcard imports in the core files. They can cause problems when adding to the code and in some cases even during refactoring. 
 * No unused imports, remove all unused imports.
