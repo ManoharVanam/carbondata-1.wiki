@@ -29,7 +29,7 @@ Currently carbondata uses github issues portal https://github.com/HuaweiBigData/
 
 **Comment style:**
 
-     /**
+      /**
 
        * This is correct multi-line comment. first line
 
