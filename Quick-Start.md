@@ -33,6 +33,7 @@ oc.setConf("hive.metastore.warehouse.dir", metadata)
 ```
 
 create cube “cube1”
+
 `
 oc.sql("CREATE CUBE cube1 DIMENSIONS (id STRING, name STRING, city STRING) MEASURES (age INTEGER) OPTIONS(PARTITIONER[CLASS='org.carbondata.integration.spark.partition.api.impl.SampleDataPartitionerImpl',COLUMNS=(id),PARTITION_COUNT=1])").show
 `
