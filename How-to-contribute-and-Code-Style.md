@@ -1,7 +1,7 @@
 ### 1.Issues tracking and logging
-Currently carbondata uses github issues portal https://github.com/HuaweiBigData/carbondata/issues to track issues, including bugs and new features.
+Currently carbondata uses github issues portal https://github.com/HuaweiBigData/carbondata/issues to track issues, including opendiscussion,bugs and new features.
 * Before log the issue, please check whether the similar issue is already logged by some other user.
-* If issue is new, create new issue and give detailed description for supporting full discussion. If it is new feature, better to include design document.
+* If issue is new, create new issue and give detailed description for supporting full discussion. If it is new feature, better to include some design document.
 * Users can create pull request and add the pull request link to the issue/feature.
 
 ### 2.Creating Pull Request
@@ -9,7 +9,7 @@ Currently carbondata uses github issues portal https://github.com/HuaweiBigData/
 * Clone your fork, create a new branch, push commits to the branch.
 * Consider whether documentation or tests need to be added or updated as part of the change, and add them as needed
 * Run all test cases 
-* Open a pull request with issue number on title For example:update README.md#36
+* Open a pull request with issue number on title For example:[Issue-36]update README.md
 
 ### 3.Code style
 * **Indentation**: use 2-space indentation. For function declarations, use 4-space indentation for its parameters when they don't fit in a single line. 
