@@ -1,0 +1,57 @@
+### Creating Table with Schema Definition
+
+**CREATE CUBE** productSchema.productSalesCube
+**DIMENSIONS** (productName String,storeCity String,storeProvince String AS storeState)
+**MEASURES** (saleQuantity Integer AS sales,revenue Integer)
+**WITH** tableName
+**RELATION** (FACT.productId = prodId)
+**INCLUDE** (prodId, productCategory, productBatch)
+**OPTIONS** (AGGREGATION [revenue = AVG],NO_DICTIONARY(dim_fields),PARTITIONER [CLASS = 'com.yyy.ProductDataPartitionerImpl',COLUMNS = (productName), PARTITION_COUNT=5]);
+
+### Creating Table using a CSV File
+When creating table using a csv file, user can first use the show command to get the DDL command with infered list of dimensions and measures. This command can be altered by user or can be directly executed to create the table.
+
+**SHOW CREATE CUBE** productSchema.productSalesCube
+**MEASURES** (saleQuantity AS sales, revenue)
+**FACT FROM** 'hdfs://10.19.92.151:54310/opt/huawei/myfactcsvfile.csv'
+**EXCLUDE** (serialNumber, productVariant),
+**DIMENSION FROM** tableName:'hdfs://10.19.92.151:54310/opt/huawei/mydimcsvfile.csv'
+**RELATION** (FACT.productId = prodId)
+**INCLUDE** (procuctCategory, productBatch)
+**OPTIONS** (AGGREGATION [revenue = AVG],PARTITIONER [CLASS = 'com.yyy.ProductDataPartitionerImpl',COLUMNS = (productName), PARTITION_COUNT=5]);
+
+The above DDL returns the create table DDL by infering the fields and data types from the specified csv files. The output of the above ddl will be the below DDL command.
+
+**CREATE CUBE** productSchema.productSalesCube
+**DIMENSIONS** (productName String, storeCity String,storeProvince String AS storeState, procuctCategory String, productBatch String)
+**MEASURES** (saleQuantity Integer AS sales, revenue Integer)
+**WITH** tableName
+**RELATION** (FACT.productId = prodId)
+**INCLUDE** (procuctCategory, productBatch)
+**OPTIONS** (AGGREGATION [revenue = AVG],PARTITIONER [CLASS = 'com.yyy.ProductDataPartitionerImpl',COLUMNS = (productName), PARTITION_COUNT=5]);
+
+### Creating Table using a Hive Table
+When creating table using hive table, user can first use the show command to get the DDL command with infered list of dimensions and measures. This command can be altered by user or can be directly executed to create the table .
+
+**SHOW CREATE CUBE** productSchema.productSalesCube
+**MEASURES** (saleQuantity AS sales, revenue)
+**FACT FROM** productDatabaseName.factTableName
+**EXCLUDE** (serialNumber, productVariant),
+**DIMENSION FROM** tableName:productDatabaseName.dimTableName
+**RELATION** (FACT.productId = prodId)
+**INCLUDE** (procuctCategory, productBatch)
+**OPTIONS** (AGGREGATION [revenue = AVG],PARTITIONER [CLASS = 'com.yyy.ProductDataPartitionerImpl',COLUMNS = (productName), PARTITION_COUNT=5]);
+
+The above DDL returns the create table DDL by infering the fields and data types from the specified hive tables. The output of the above ddl will be the below DDL command.
+
+**CREATE CUBE** productSchema.productSalesCube
+**DIMENSIONS** (productName String, storeCity String,storeProvince String AS storeState, procuctCategory String, productBatch String)
+**MEASURES** (saleQuantity Integer AS sales, revenue Integer)
+**WITH** tableName
+**RELATION** (FACT.productId = prodId)
+**INCLUDE** (procuctCategory, productBatch)
+**OPTIONS** (AGGREGATION [revenue = AVG],PARTITIONER [CLASS = 'com.yyy.ProductDataPartitionerImpl',COLUMNS = (productName), PARTITION_COUNT=5]);
+
+
+### Create Table and Register as Hive Table in Spark
+**CREATE TABLE** databaseName.tableName **USING** org.apache.spark.sql.CarbonSource **OPTIONS** (cubename 'schemaName.cubeName');
