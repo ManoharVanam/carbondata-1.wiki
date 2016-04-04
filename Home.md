@@ -1,4 +1,4 @@
 Welcome to the carbondata wiki!
 
-* How to contribute
-* Quickstart
+* How to contribute and Code style
+* Quick Start
