@@ -26,16 +26,16 @@ create OlapContext instance
 ```Scala
 import org.apache.spark.sql.CarbonContext
 import java.io.File
-val oc = new CarbonContext(sc, "./carbondata/store")
-oc.setConf("carbon.kettle.home","./carbondata/carbonplugins")
+val cc = new CarbonContext(sc, "./carbondata/store")
+cc.setConf("carbon.kettle.home","./carbondata/carbonplugins")
 val metadata = new File("").getCanonicalPath + "/carbondata/metadata"
-oc.setConf("hive.metastore.warehouse.dir", metadata)
+cc.setConf("hive.metastore.warehouse.dir", metadata)
 ```
 
 create cube “cube1”
 
 `
-oc.sql("CREATE CUBE cube1 DIMENSIONS (id STRING, name STRING, city STRING) MEASURES (age INTEGER) OPTIONS(PARTITIONER[CLASS='org.carbondata.integration.spark.partition.api.impl.SampleDataPartitionerImpl',COLUMNS=(id),PARTITION_COUNT=1])").show
+cc.sql("CREATE CUBE cube1 DIMENSIONS (id STRING, name STRING, city STRING) MEASURES (age INTEGER) OPTIONS(PARTITIONER[CLASS='org.carbondata.integration.spark.partition.api.impl.SampleDataPartitionerImpl',COLUMNS=(id),PARTITION_COUNT=1])").show
 `
 
 create sample.csv file in ${SPARK_HOME}/carbondata directory.
@@ -53,11 +53,11 @@ EOF
 load data to cube in spark shell
 
 `
-oc.sql("load data fact from './carbondata/sample.csv' into cube cube1 options(delimiter ',', fileheader 'id,name,city,age')").show
+cc.sql("load data fact from './carbondata/sample.csv' into cube cube1 options(delimiter ',', fileheader 'id,name,city,age')").show
 `
 
 query data from cube
 ```Scala
-oc.sql("select * from cube1").show
-oc.sql("select city, avg(age), sum(age) from cube1 group by city").show
+cc.sql("select * from cube1").show
+cc.sql("select city, avg(age), sum(age) from cube1 group by city").show
 ```
