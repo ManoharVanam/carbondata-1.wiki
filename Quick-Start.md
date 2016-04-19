@@ -53,7 +53,7 @@ EOF
 load data to cube in spark shell
 
 `
-cc.sql("load data fact from './carbondata/sample.csv' into cube cube1 options(delimiter ',', fileheader 'id,name,city,age')").show
+cc.sql("load data fact from './carbondata/sample.csv' into cube cube1 options(delimiter ',')").show
 `
 
 query data from cube
