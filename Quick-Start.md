@@ -22,7 +22,7 @@ carbondata_jar=./lib/$(ls -1 lib |grep "^carbondata_.*\.jar$")
 mysql_jar=./lib/$(ls -1 lib |grep "^mysql.*\.jar$")
 ./bin/spark-shell --master local --jars ${carbondata_jar},${mysql_jar}
 ```
-create OlapContext instance
+create CarbonContext instance
 ```Scala
 import org.apache.spark.sql.CarbonContext
 import java.io.File
