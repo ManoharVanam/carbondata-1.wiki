@@ -21,7 +21,7 @@ User can use LOAD statement to load carbon table from Hive or SparkSQL tables
  INSERT INTO TABLE tablename1 AS select_statement1 FROM hive_tablename;
 ```
 
-### Loading from normalized table.
+Loading from normalized table.
 
 The sources can be single CSV/table or multiple CSV/table(organized into star or snowflake).
 ```
