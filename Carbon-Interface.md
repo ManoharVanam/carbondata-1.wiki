@@ -11,7 +11,7 @@ Carbon provides following JAR package:
 
 - carbon-hive.jar: similar to carbon-spark, which provides integration to carbon and hive.
 
-## API Usage
+## API
 Carbon can be used in following scenarios:
 ### 1. For MapReduce application user
 Use API provided by carbon-hadoop. In this scenario, user processing carbon files in his MapReduce application by choosing one of the CarbonInput/OutputFormat, and is responsible using it correctly.
