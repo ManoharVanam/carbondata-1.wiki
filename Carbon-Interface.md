@@ -73,5 +73,5 @@ Similarly, carbon-hive enables carbon integration with hive, user can manipulate
 ### 3. For developer
 For developer who want to integrate carbon into a processing engine like spark/hive/flink, use API provided by carbon-hadoop and carbon-processing:
   - Query: integrate carbon-hadoop with engine specific API, like spark data source API 
-  - Data life cycle management: carbon provides utility function in carbon-processing to manage data in carbon file, like data loading, compact, retention, schema evolution. Developer can implement DDLs and leverage these utility function to do data life cycle management.
+  - Data life cycle management: carbon provides utility functions in carbon-processing to manage data life cycle, like data loading, compact, retention, schema evolution. Developer can implement DDLs of their choice and leverage these utility function to do data life cycle management.
 
