@@ -21,7 +21,7 @@ Currently carbondata uses github issues portal https://github.com/HuaweiBigData/
 * All statements after “if, for, while, do, …” must always be including in a block with curly braces, and the first curly brace at the same line as “if,for,while,do”. (even if the block only contains one statement),for example:
 
 ```
-        If (true) {
+        if (true) {
 
           println("Hello World!")
 
@@ -45,7 +45,7 @@ Currently carbondata uses github issues portal https://github.com/HuaweiBigData/
        */
  
 
-     /** this is not correct, this is not first line
+      /** this is not correct, this is not first line
 
        * this should be first line
 
