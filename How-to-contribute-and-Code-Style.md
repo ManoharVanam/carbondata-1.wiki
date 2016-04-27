@@ -10,6 +10,11 @@ Currently carbondata uses github issues portal https://github.com/HuaweiBigData/
 * Consider whether documentation or tests need to be added or updated as part of the change, and add them as needed
 * Run all test cases 
 * Open a pull request with issue number on title For example:[Issue-36]update README.md
+* Please provide the pull request content as per the format for making automatic connection between issue with PR:
+  * For example: 
+  * Which issue is this PR for : #36
+  * PR description : update README 
+  
 
 ### 3.Code style
 * **Indentation**: use 2-space indentation. For function declarations, use 4-space indentation for its parameters when they don't fit in a single line. 
