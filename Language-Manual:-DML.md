@@ -14,53 +14,45 @@ LOAD DATA local inpath './src/test/resources/data.csv' INTO table carbontable
 
 OPTIONS description: 
 
-DELIMITER 
-Delimiters and Quote Characters can be provided in the load command.
+**DELIMITER**:Delimiters and Quote Characters can be provided in the load command.
 ```
 OPTIONS('DELIMITER'=',' , 'QUOTECHAR'='"') 
 ```
 
-QUOTECHAR 
-Delimiters and Quote Characters can be provided in the load command.
+QUOTECHAR:Delimiters and Quote Characters can be provided in the load command.
 ```
 OPTIONS('DELIMITER'=',' , 'QUOTECHAR'='"') 
 ```
-FILEHEADER 
-Headers can be provided in the LOAD DATA command if headers are missing in the source files.
+FILEHEADER:Headers can be provided in the LOAD DATA command if headers are missing in the source files.
 ```
 OPTIONS('FILEHEADER'='column1,column2') 
 ```
-MULTILINE 
-CSV with new line character in quotes
+MULTILINE:CSV with new line character in quotes
 ``` 
 OPTIONS('MULTILINE'='true') 
 ```
-ESCAPECHAR 
-Escape char can be provided if user want strict validation of escape character on csv 
+ESCAPECHAR:Escape char can be provided if user want strict validation of escape character on csv 
 ```
 OPTIONS('ESCAPECHAR'='\') 
 ```
-COMPLEX_DELIMITER_LEVEL_1 
-Split the complex type data column in a row (eg., a$b$c --> Array<String> = {a,b,c}) 
+COMPLEX_DELIMITER_LEVEL_1:Split the complex type data column in a row (eg., a$b$c --> Array<String> = {a,b,c}) 
 ```
 OPTIONS('COMPLEX_DELIMITER_LEVEL_1'='$') 
 ```
-COMPLEX_DELIMITER_LEVEL_2 
-Split the complex type nested data column in a row. Applies level_1 delimiter & applies level_2 based on complex data type (eg., a:b$c:d --> Array<Struct<firstname String, lastname String>> = {{a,b},{c,d}}) 
+COMPLEX_DELIMITER_LEVEL_2:Split the complex type nested data column in a row. Applies level_1 delimiter & applies level_2 based on complex data type (eg., a:b$c:d --> Array<Struct<firstname String, lastname String>> = {{a,b},{c,d}}) 
 ```
 OPTIONS('COMPLEX_DELIMITER_LEVEL_2'=':') 
 ```
-LOCAL_DICTIONARY_PATH 
-Local dictionary files path 
+LOCAL_DICTIONARY_PATH:Local dictionary files path 
 ```
 OPTIONS('LOCAL_DICTIONARY_PATH'='/opt/localdictionary/') 
 ```
-DICTIONARY_FILE_EXTENSION 
-local Dictionary file extension 
+DICTIONARY_FILE_EXTENSION:local Dictionary file extension 
 ```
 OPTIONS('DICTIONARY_FILE_EXTENSION'='.dictionary') 
 ```
 
+### Load from Hive/Spark tables
 User can transform the CSV file before loading into carbon table using following syntax
 ```
 CREATE TABLE csv_table USING com.databricks.spark.csv 
@@ -77,7 +69,6 @@ USING com.databricks.spark.csv OPTIONS (path "cars.csv", header "false");
 INSERT INTO TABLE tablename1 AS select_statement1 FROM cars;
 ```
 
-### Load from Hive/Spark tables
 To load carbon table from Hive or SparkSQL tables
 ```
  INSERT INTO TABLE tablename1 AS select_statement1 FROM hive_tablename;
