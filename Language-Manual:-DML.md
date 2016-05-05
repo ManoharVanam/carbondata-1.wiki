@@ -11,13 +11,15 @@ LOAD DATA local inpath './src/test/resources/data.csv' INTO table carbontable
                  'MULTILINE'='true', 'ESCAPECHAR'='\', 'COMPLEX_DELIMITER_LEVEL_1'='$', 'COMPLEX_DELIMITER_LEVEL_2'=':', 
                  'LOCAL_DICTIONARY_PATH'='/opt/localdictionary/','DICTIONARY_FILE_EXTENSION'='.dictionary') 
 ```
-**OPTIONS description: **
+
+OPTIONS description: 
 
 DELIMITER 
 Delimiters and Quote Characters can be provided in the load command.
 ```
 OPTIONS('DELIMITER'=',' , 'QUOTECHAR'='"') 
 ```
+
 QUOTECHAR 
 Delimiters and Quote Characters can be provided in the load command.
 ```
