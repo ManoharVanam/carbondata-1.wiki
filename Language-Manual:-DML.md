@@ -12,6 +12,7 @@ LOAD DATA local inpath './src/test/resources/data.csv' INTO table carbontable
                  'LOCAL_DICTIONARY_PATH'='/opt/localdictionary/','DICTIONARY_FILE_EXTENSION'='.dictionary') 
 ```
 **OPTIONS description: **
+
 DELIMITER 
 Delimiters and Quote Characters can be provided in the load command.
 ```
