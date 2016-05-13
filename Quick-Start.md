@@ -36,9 +36,9 @@ cc.setConf("hive.metastore.warehouse.dir", metadata)
 
 create table
 
-`
+```
 cc.sql("create table table1 (id string, name string, city string, age Int) STORED BY 'org.apache.carbondata.format'")
-`
+```
 
 create sample.csv file in ${SPARK_HOME}/carbondata directory.
 
