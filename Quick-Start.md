@@ -54,10 +54,10 @@ EOF
 
 load data to table1 in spark shell
 
-`
+```Scala
 val dataFilePath = new File("").getCanonicalPath + "/carbondata/sample.csv"
 cc.sql(s"load data inpath '$dataFilePath' into table table1")
-`
+```
 
 query data from table1
 ```Scala
