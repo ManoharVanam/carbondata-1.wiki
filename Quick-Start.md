@@ -55,10 +55,11 @@ EOF
 load data to table1 in spark shell
 
 `
+val dataFilePath = new File("").getCanonicalPath + "/carbondata/sample.csv"
 cc.sql(s"load data inpath '$dataFilePath' into table table1")
 `
 
-query data from cube
+query data from table1
 ```Scala
 cc.sql("select * from table1").show
 cc.sql("select city, avg(age), sum(age) from table1 group by city").show
