@@ -28,10 +28,12 @@ create CarbonContext instance
 ```Scala
 import org.apache.spark.sql.CarbonContext
 import java.io.File
+import org.apache.hadoop.hive.conf.HiveConf
 val cc = new CarbonContext(sc, "./carbondata/store")
 cc.setConf("carbon.kettle.home","./carbondata/carbonplugins")
 val metadata = new File("").getCanonicalPath + "/carbondata/metadata"
 cc.setConf("hive.metastore.warehouse.dir", metadata)
+cc.setConf(HiveConf.ConfVars.HIVECHECKFILEFORMAT.varname, "false")
 ```
 
 create table
