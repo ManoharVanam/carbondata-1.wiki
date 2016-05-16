@@ -4,7 +4,7 @@ download a packaged release of  [Spark 1.5.0 or later](http://spark.apache.org/d
 
 configure the Hive Metastore using Mysql (you can use this key words to search: mysql hive metastore) and  move mysql-connector-java jar to ${SPARK_HOME}/lib
 
-download [thirft](https://thrift.apache.org/) ， rename to thirft and add to path
+download [thrift](https://thrift.apache.org/) ， rename to thrift and add to path
 
 download [carbondata code](https://github.com/HuaweiBigData/carbondata)   and build carbondata
 ```PowerShell
