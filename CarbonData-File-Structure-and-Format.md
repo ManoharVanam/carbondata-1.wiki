@@ -25,7 +25,7 @@ A Carbon Data file contains groups of row data called Leaf Nodes, along with all
 The file footer can be read once to build the indices in memory, which can be utilized for optimizing the scans and processing for all subsequent queries.
 
 Each Leaf node in the file is further divided into chunks of data called Data Chunks. Each data chunk is organized either in columnar format or row format, and stores the data of either a single column or a set of columns. All leaf nodes in one file contain the same number of type of Data Chunks.
-[[/images/format/carbon_data_file_structure.png|Carbon File Structure]]
+[[/images/format/carbon_data_file_structure_new.png|Carbon File Structure]]
 Each Data Chunk contains multiple groups of data called as Pages. There are three types of pages.
 * Data Page: Contains the encoded data of a column/group of columns.
 * Row ID Page (optional): Contains the row id mappings used when the Data Page is stored as an inverted index.
@@ -34,4 +34,4 @@ Each Data Chunk contains multiple groups of data called as Pages. There are thre
 
 ## File Format
 
-[[/images/format/carbon_data_format.png|Carbon File Format]]
+[[/images/format/carbon_data_format_new.png|Carbon File Format]]
