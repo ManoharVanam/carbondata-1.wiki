@@ -1,11 +1,23 @@
-## Motivation
-The Caron Data file format provides a highly efficient way to store structured data. It was designed to overcome limitations of the other Hadoop file formats. Using Carbon Data files improves performance of big data query engines by reducing the I/O scans to the mininum and reducing the CPU required for computation on the data.
+## Use Case & Motivation :  Why introducing a new file format?
+The motivation behind CarbonData is to create a single file format for all kind of query and analysis on Big Data. Existing data storage formats in Hadoop address only specific use cases requiring users to use multiple file formats for various types of queries resulting in unnecessary duplication of data. 
 
-Carbon Data is designed from ground up with efficient indexing in mind, and uses multi-level indices to narrow down the data chunks to be read for any query improving the performance several folds. 
+### High Throughput / Full Scan Query
+Such queries select only a few columns with a group by clause but do not contain any filters. This results in full scan over the complete store for the selected columns.  
+[[/images/format/carbon_data_full_scan.png|Full Scan Query]]
 
-Carbon Data is designed to support very efficient compression and encoding schemes. Unlike other file formats Carbon can support global encoding with actionable compression across data files which opens up the opportunity for query engines to perform all processing on compressed/encoded data without having to convert the data. This improves the processing speed, especially for analytical queries. The data can be converted back to the user readable format just before returning the results to the user.
+### Interactive Analysis / OLAP Style Query
+These are queries which are typically fired from Interactive Analysis tools. Such queries often select a few columns but involve filters and group by on a column or a grouping expression. 
+[[/images/format/carbon_data_olap_scan.png|OLAP Scan Query]]
 
-Carbon Data is designed with various types of usecases in mind and provides flexible storage options. Data can be stored in completely columnar or row based formats or even in a mix of columnar and row based hybrid format.
+
+### Random Access / Operational Query
+These are queries used from operational applications and usually select all or most of the columns but do involve a large number of filters which reduce the result to a small size. Such queries generally do not involve any aggregation or group by clause.  
+[[/images/format/carbon_data_random_scan.png|Random Scan Query]]
+
+### Single Format to provide low latency response for all usecases
+The main motivation behind carbon data is to provide a single storage format for all the usecases of querying big data on Hadoop. Thus CarbonData is able to converge all use-cases into a single storage format.
+[[/images/format/carbon_data_motivation.png|Motivation]]
+
 
 ## Carbon Data File Structure
 A Carbon Data file contains groups of row data called Leaf Nodes, along with all required information (schema, offsets and indices) in a file footer.
@@ -19,33 +31,7 @@ Each Data Chunk contains multiple groups of data called as Pages. There are thre
 * Row ID Page (optional): Contains the row id mappings used when the Data Page is stored as an inverted index.
 * RLE Page (optional): Contains additional metadata used when the Data Page in RLE coded.
 
-## Unit of parallelization
-* Map/Reduce: File/Leaf node
-* I/O: Data Chunk
-* Encoding/Compression: Data Chunk
 
 ## File Format
-This file and the thrift definition should be read together to understand the format.
-`````
-<Data Chunk 1 - Leaf Node 1>
-<Data Chunk 2 - Leaf Node 1>
-...
-<Data Chunk N - Leaf Node 1>
-<Data Chunk 1 - Leaf Node 2>
-<Data Chunk 2 - Leaf Node 2>
-...
-<Data Chunk N - Leaf Node 2>
-...
-<Data Chunk 1 - Leaf Node M>
-<Data Chunk 2 - Leaf Node M>
-...
-<Data Chunk N - Leaf Node M>
-File Metadata
-4-byte length in bytes of file metadata
-`````
-In the above example, there are N columns in this table, split into M leaf nodes. The file metadata contains the locations of all the data chunk start locations. More details on what is contained in the metadata can be found in the thrift files.
 
-Metadata is written after the data to allow for single pass writing.
-
-Readers are expected to first read the file metadata to find all the data chunk they are interested in. The data chunks should then be read sequentially.
 [[/images/format/carbon_data_format.png|Carbon File Format]]
