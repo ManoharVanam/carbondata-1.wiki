@@ -20,11 +20,11 @@ The main motivation behind carbon data is to provide a single storage format for
 
 
 ## Carbon Data File Structure
-A Carbon Data file contains groups of row data called Leaf Nodes, along with all required information (schema, offsets and indices) in a file footer.
+A Carbon Data file contains groups of data called blocklet, along with all required information like schema, offsets and indices, etc, in a file footer.
 
 The file footer can be read once to build the indices in memory, which can be utilized for optimizing the scans and processing for all subsequent queries.
 
-Each Leaf node in the file is further divided into chunks of data called Data Chunks. Each data chunk is organized either in columnar format or row format, and stores the data of either a single column or a set of columns. All leaf nodes in one file contain the same number of type of Data Chunks.
+Each blocklet in the file is further divided into chunks of data called Data Chunks. Each data chunk is organized either in columnar format or row format, and stores the data of either a single column or a set of columns. All blocklets in one file contain the same number and type of Data Chunks.
 
 [[/images/format/carbon_data_file_structure_new.png|Carbon File Structure]]
 
