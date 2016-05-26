@@ -16,8 +16,8 @@ TBLPROPERTIES:
 
 By Default dictionary encoding will be enabled for all String columns, and disabled for non-string columns. User can include and exclude columns for dictionary encoding, by default all string columns are encoded using dictionary.
 ```
-TBLPROPERTIES ("DICTIONARY_EXCLUDE"="column1, column2") 
-TBLPROPERTIES ("DICTIONARY_INCLUDE"="column1, column2") 
+TBLPROPERTIES ('DICTIONARY_EXCLUDE'='column1, column2') 
+TBLPROPERTIES ('DICTIONARY_INCLUDE'='column1, column2') 
 ```
 
 * Row/Column Format Configuration
