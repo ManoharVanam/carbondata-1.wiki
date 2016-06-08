@@ -25,7 +25,7 @@ Multiple Input/Output Format are planned.
 Use API provided by the spark itself. There are also two levels of APIs
 -  **Carbon File**
 
-Similar to parquet, json, or other data source in Spark, carbon can be used with data source API. For example:
+Similar to parquet, json, or other data source in Spark, carbon can be used with data source API. For example(please refer to DataFrameAPIExample for the more detail):
 ```
 // User create a DataFrame from any data source or transformation.
 val df = ...
@@ -74,4 +74,3 @@ Similarly, carbon-hive enables carbon integration with hive, user can manipulate
 For developer who want to integrate carbon into a processing engine like spark/hive/flink, use API provided by carbon-hadoop and carbon-processing:
   - Query: integrate carbon-hadoop with engine specific API, like spark data source API 
   - Data life cycle management: carbon provides utility functions in carbon-processing to manage data life cycle, like data loading, compact, retention, schema evolution. Developer can implement DDLs of their choice and leverage these utility function to do data life cycle management.
-
