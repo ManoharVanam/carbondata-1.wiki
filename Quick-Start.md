@@ -39,7 +39,7 @@ cc.setConf(HiveConf.ConfVars.HIVECHECKFILEFORMAT.varname, "false")
 create table
 
 ```
-cc.sql("create table table1 (id string, name string, city string, age Int) STORED BY 'org.apache.carbondata.format'")
+cc.sql("create table if not exists table1 (id string, name string, city string, age Int) STORED BY 'org.apache.carbondata.format'")
 ```
 
 create sample.csv file in ${SPARK_HOME}/carbondata directory.
