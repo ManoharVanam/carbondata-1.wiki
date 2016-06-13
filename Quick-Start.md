@@ -11,7 +11,7 @@ download [carbondata code](https://github.com/HuaweiBigData/carbondata)   and bu
 cd carbondata
 mvn clean install -DskipTests
 
-cp assembly/target/scala-2.10/carbondata*.jar ${SPARK_HOME}/lib
+cp assembly/target/scala-2.10/carbondata_*.jar ${SPARK_HOME}/lib
 mkdir ${SPARK_HOME}/carbondata
 cp -r processing/carbonplugins ${SPARK_HOME}/carbondata
 ```
