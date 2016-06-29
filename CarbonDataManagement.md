@@ -35,7 +35,7 @@ Following steps needs to be performed for invoking data load.
 Run the following command for historical data load:
 Command:
 ```ruby
-LOAD DATA [LOCAL] INPATH 'folder_path' [OVERWRITE] INTO TABLE [db_name.]table_name
+LOAD DATA [LOCAL] INPATH 'folder_path' INTO TABLE [db_name.]table_name
 OPTIONS(property_name=property_value, ...)
 ```
 OPTIONS are also mandatory for data loading process. Inside OPTIONS user can provide either of any options like DELIMITER,QUOTECHAR, ESCAPERCHAR,MULTILINE as per need.
@@ -46,9 +46,9 @@ Note: The path shall be canonical path.
 
 # Deleting Data
 ### Scenario
-If you have loaded wrong data into the table, or too many bad records and wanted to modify and reload the data, you can delete required loads data. The load can be deleted using the load ID or if the table contains date field then the data can be deleted using the date field.
+If you have loaded wrong data into the table, or too many bad records and wanted to modify and reload the data, you can delete required loads data. The load can be deleted using the segment ID or  the segment start time.
 
-### Delete by Segment ID
+### Delete Segment By Id
 
 Each segment has a unique segment ID associated with it. Using this segment ID, you can remove the segment.
 Run the following command to get the segmentID.
@@ -85,19 +85,19 @@ Example:
 DELETE SEGMENT l,2,3 FROM TABLE carbonTable
 ```
 
-### Delete by Date Field
+### Delete Segment By Date
 
-If the table contains date field, you can delete the data based on a specific date.
+This command will allow to deletes the Carbon segment(s) from the store based on the date provided by the user in the DML command. The segment created before the particular date will be removed from the specific stores.
+
 Command:
 ```ruby
-DELETE FROM TABLE [schema_name.]table_name WHERE[DATE_FIELD]BEFORE [DATE_VALUE]
+DELETE SEGMENTS FROM TABLE [db_name.]table_name WHERE STARTTIME BEFORE [DATE_VALUE]
 ```
 Example:
 ```ruby
-DELETE FROM TABLE table_name WHERE productionDate BEFORE '2017-07-01'
+DELETE SEGMENTS FROM TABLE CarbonDatabase.CarbonTable WHERE STARTTIME BEFORE '2017-06-01 12:05:06'
 ```
-Here productionDate is the column of type time stamp.
-The above DDL will delete all the data before the date '2017-07-01'.
+The above DDL will delete all the segments before the date '2017-06-01 12:05:06'.
 
 
 Note: 
@@ -106,7 +106,7 @@ Note:
 * If the user wants to force delete the segment physically then he can use CLEAN FILES DML.
 Example:
 ```ruby
-CLEAN FILES FOR TABLE table1
+CLEAN FILES FOR TABLE CarbonTable
 ```
 This DML will physically delete the segment which are "Marked for delete" immediately.
 
