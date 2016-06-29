@@ -11,7 +11,7 @@
 ### Scenario
 Once the table is created, data can be loaded into table using LOAD DATA command and will be available for query. When data load is triggered, the data is encoded in Carbon format and copied into HDFS Carbon store path(mentioned in carbon.properties file) in compressed, multi dimentional columnar format for quick analysis queries.
 The same command can be used for loading the new data or to update the existing data.
-Only one data load can be triggered for one table. The high cardinality columns of the dictionary encoding are automatically recognized and these columns will not be used as dictionary encoding. For details, see section 8.1 Configuration Reference.
+Only one data load can be triggered for one table. The high cardinality columns of the dictionary encoding are automatically recognized and these columns will not be used as dictionary encoding.
 
 ### Prerequisite
 
@@ -65,6 +65,7 @@ The above command will show all the segments of the table carbonTable.
 SHOW SEGMENTS FOR TABLE carbonTable LIMIT 3
 ```
 The above DDL will show only limited number of segments specified by number_of_segments.
+
 output: 
 
 | SegmentSequenceId | Status | Load Start Time | Load End Time | 
