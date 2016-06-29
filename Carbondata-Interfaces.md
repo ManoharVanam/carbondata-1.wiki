@@ -1,5 +1,5 @@
 ## Packaging
-Carbon provides following JAR package:
+Carbon provides following JAR packages:
 
 ![carbon modules2](https://cloud.githubusercontent.com/assets/6500698/14255195/831c6e90-fac5-11e5-87ab-3b16d84918fb.png)
 
@@ -14,11 +14,11 @@ Carbon provides following JAR package:
 ## API
 Carbon can be used in following scenarios:
 ### 1. For MapReduce application user
-Use API provided by carbon-hadoop. In this scenario, user processing carbon files in his MapReduce application by choosing one of the CarbonInput/OutputFormat, and is responsible using it correctly.Currently only CarbonInputFormat is provided and OutputFormat will be provided soon.
+This User API is provided by carbon-hadoop. In this scenario, user can process carbon files in his MapReduce application by choosing CarbonInput/OutputFormat, and is responsible using it correctly.Currently only CarbonInputFormat is provided and OutputFormat will be provided soon.
 
 
 ### 2. For Spark user 
-Use API provided by the spark itself. There are also two levels of APIs
+This User API is provided by the Spark itself. There are also two levels of APIs
 -  **Carbon File**
 
 Similar to parquet, json, or other data source in Spark, carbon can be used with data source API. For example(please refer to DataFrameAPIExample for the more detail):
@@ -53,7 +53,8 @@ sqlContext.sql("select count(*) from t1").show
 
 - **Managed Carbon Table**
 
-Since carbon has builtin support for high level concept like Table, Database, and supports full data lifecycle management, instead of dealing with just files, user can use carbon specific DDL to manipulate data in Table and Database level. 
+Since carbon has builtin support for high level concept like Table, Database, and supports full data lifecycle management, instead of dealing with just files, user can use carbon specific DDL to manipulate data in Table and Database level. Please refer [DDL](https://github.com/HuaweiBigData/carbondata/wiki/Language-Manual:-DDL) and [DML] (https://github.com/HuaweiBigData/carbondata/wiki/Language-Manual:-DML)
+
 For example:
 ```
 // Use SQL to manage table and query data
