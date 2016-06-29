@@ -3,23 +3,19 @@ Carbon provides following JAR package:
 
 ![carbon modules2](https://cloud.githubusercontent.com/assets/6500698/14255195/831c6e90-fac5-11e5-87ab-3b16d84918fb.png)
 
-- carbon-store.jar: This is the main Jar for carbon project, the target user of it are both user and developer. 
+- carbon-store.jar or carbondata-assembly.jar: This is the main Jar for carbon project, the target user of it are both user and developer. 
       - For MapReduce application users, this jar provides API to read and write carbon files through CarbonInput/OutputFormat in carbon-hadoop module.
       - For developer, this jar can be used to integrate carbon with processing engine like spark and hive, by leveraging API in carbon-processing module.
 
-- carbon-spark.jar: provides support for spark user, spark user can manipulate carbon data files by using native spark DataFrame/SQL interface. Apart from this, in order to leverage carbon's builtin lifecycle management function, higher level concept like Managed Carbon Table, Database and corresponding DDL are introduced.
+- carbon-spark.jar(Currently it is part of assembly jar): provides support for spark user, spark user can manipulate carbon data files by using native spark DataFrame/SQL interface. Apart from this, in order to leverage carbon's builtin lifecycle management function, higher level concept like Managed Carbon Table, Database and corresponding DDL are introduced.
 
-- carbon-hive.jar: similar to carbon-spark, which provides integration to carbon and hive.
+- carbon-hive.jar(not yet provided): similar to carbon-spark, which provides integration to carbon and hive.
 
 ## API
 Carbon can be used in following scenarios:
 ### 1. For MapReduce application user
-Use API provided by carbon-hadoop. In this scenario, user processing carbon files in his MapReduce application by choosing one of the CarbonInput/OutputFormat, and is responsible using it correctly.
-Multiple Input/Output Format are planned.
-- Read one record at a time
-- Read multiple records at a time (vectorized)
-- Read one encoded record at a time
-- Read multiple encoded records at a time (vectorized) 
+Use API provided by carbon-hadoop. In this scenario, user processing carbon files in his MapReduce application by choosing one of the CarbonInput/OutputFormat, and is responsible using it correctly.Currently only CarbonInputFormat is provided and OutputFormat will be provided soon.
+
 
 ### 2. For Spark user 
 Use API provided by the spark itself. There are also two levels of APIs
@@ -27,21 +23,22 @@ Use API provided by the spark itself. There are also two levels of APIs
 
 Similar to parquet, json, or other data source in Spark, carbon can be used with data source API. For example(please refer to DataFrameAPIExample for the more detail):
 ```
-// User create a DataFrame from any data source or transformation.
+// User can create a DataFrame from any data source or transformation.
 val df = ...
 
 // Write data
 // User can write a DataFrame to a carbon file
-df.write
-  .format("org.carbondata.spark")
-  .save("/path")  
+ df.write
+   .format("org.apache.spark.sql.CarbonSource")
+   .option("tableName", "carbontable")
+   .mode(SaveMode.Overwrite)
+   .save()
 
-// Read data
-df = carbonContext.carbonFile("/path") 
 
-// Or read carbon data by data source API
+// read carbon data by data source API
 df = carbonContext.read
-  .format("org.carbondata.spark")
+  .format("org.apache.spark.sql.CarbonSource")
+  .option("tableName", "carbontable")
   .load("/path")
 
 // User can then use DataFrame for analysis
@@ -67,8 +64,6 @@ carbonContext.sql("create table tbl1 using org.carbondata.spark")
 carbonContext.sql("load data into table tlb1 path 'some_files'")
 carbonContext.sql("select count(*) from tbl1")
 ```
-
-Similarly, carbon-hive enables carbon integration with hive, user can manipulate carbon data through Hive native API.
 
 ### 3. For developer
 For developer who want to integrate carbon into a processing engine like spark/hive/flink, use API provided by carbon-hadoop and carbon-processing:

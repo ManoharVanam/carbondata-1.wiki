@@ -20,7 +20,7 @@ The main motivation behind CarbonData is to provide a single storage format for 
 
 
 ## CarbonData File Structure
-A CarbonData file contains groups of data called blocklet, along with all required information like schema, offsets and indices, etc, in a file footer.
+CarbonData file contains groups of data called blocklet, along with all required information like schema, offsets and indices, etc, in a file footer.
 
 The file footer can be read once to build the indices in memory, which can be utilized for optimizing the scans and processing for all subsequent queries.
 
