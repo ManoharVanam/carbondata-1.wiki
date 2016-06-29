@@ -31,8 +31,10 @@ Details of loads can be seen with SHOW SEGMENTS command.
 * Status of data load
 * Load Start time
 * Load End time
+
 Following steps needs to be performed for invoking data load.
 Run the following command for historical data load:
+
 Command:
 ```ruby
 LOAD DATA [LOCAL] INPATH 'folder_path' INTO TABLE [db_name.]table_name
@@ -52,6 +54,7 @@ If you have loaded wrong data into the table, or too many bad records and wanted
 
 Each segment has a unique segment ID associated with it. Using this segment ID, you can remove the segment.
 Run the following command to get the segmentID.
+
 Command:
 ```ruby
 SHOW SEGMENTS FOR Table dbname.tablename LIMIT number_of_segments
@@ -76,13 +79,14 @@ output:
  
 The show segment command output consists of SegmentSequenceID, START_TIME OF LOAD, END_TIME OF LOAD, and LOAD STATUS. The latest load will be displayed first in the output.
 After you get the segment ID of the segment that you want to delete, execute the following command to delete the selected segment.
+
 Command:
 ```ruby
 DELETE SEGMENT segment_sequence_id1, segments_sequence_id2, .... FROM TABLE tableName
 ```
 Example:
 ```ruby
-DELETE SEGMENT l,2,3 FROM TABLE carbonTable
+DELETE SEGMENT 0,1,2 FROM TABLE carbonTable
 ```
 
 ### Delete Segment By Date
@@ -104,6 +108,7 @@ Note:
 * When the delete segment DML is called, segment will not be deleted physically from the file system. Instead the segment status will be marked as "Marked for Delete". For the query execution, this deleted segment will be excluded.
 * The deleted segment will be deleted physically during the next load operation and only after the maximum query execution time configured using "max.query.execution.time". By default it is 60 minutes.
 * If the user wants to force delete the segment physically then he can use CLEAN FILES DML.
+
 Example:
 ```ruby
 CLEAN FILES FOR TABLE CarbonTable
