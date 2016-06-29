@@ -115,6 +115,14 @@ In Major compaction, many segments can be merged into one big segment. User will
 ### Parameters of Compaction
 | Parameter | Default | Applicable | Description | 
 | --------- | --------| -----------|-------------|
-| carbon.compaction.level.threshold | Segment Id of the load. |
-| db_name | Database name, if it is not specified then it uses current database. |
-| table_name | The name of the table in provided database.|
+| carbon.compaction.level.threshold | 4,3 | Minor | This property is for minor compaction which decides how many segments to be merged.
+Example: if it is set as 2,3 then minor compaction will be triggered for every 2 segments. 3 is the number of level 1 compacted segment which is further compacted to new segment.
+Valid values are from 0-100. |
+| carbon.major.compaction.size | 1024 mb | Major | Major compaction size can be configured using this parameter. Sum of the segments which is below this threshold will be merged. |
+| carbon.numberof.preserve.segments | 0 | Minor/Major| If the user wants to preserve some number of segments from being compacted then he can set this property.
+Example:carbon.numberof.preserve.segments=2 then 2 latest segments will always be excluded from the compaction.
+No segments will be preserved by default. |
+| carbon.allowed.compaction.days | 0 | Minor/Major| Compaction will merge the segments which are loaded with in the specific number of days configured.
+Example: if the configuration is 2, then the segments which are loaded in the time frame of 2 days only will get merged. Segments which are loaded 2 days apart will not be merged.
+This is disabled by default. |
+| carbon.number.of.cores.while.compacting | 2 | Minor/Major| Number of cores which is used to write data during compaction. |
